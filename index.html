@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>All Info Akel · INFORMASI</title>
+    <!-- Font Awesome 6 (ikon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins (modern) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b2b4f 0%, #154b7a 50%, #1e6a9f 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Canvas partikel di belakang */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -8px rgba(0, 20, 40, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+            width: 100%;
+            max-width: 500px;
+            padding: 28px 22px;
+            transition: all 0.3s ease;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .foto-profile {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.4);
+            margin-bottom: 16px;
+            transition: transform 0.4s ease;
+            background: #b3d9ff;
+        }
+
+        .foto-profile:hover {
+            transform: scale(1.03) rotate(1deg);
+            border-color: white;
+        }
+
+        .nama-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #fff, #d4edff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 5px rgba(0, 30, 60, 0.5);
+            line-height: 1.2;
+            display: inline;
+        }
+
+        .verified-badge {
+            color: #1d9bf0;
+            font-size: 1.9rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            display: inline;
+            line-height: 1;
+        }
+
+        /* Penyesuaian untuk layar sangat kecil */
+        @media (max-width: 380px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+            .verified-badge {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 340px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            .verified-badge {
+                font-size: 1.4rem;
+            }
+        }
+
+        .deskripsi {
+            font-size: 0.95rem;
+            font-weight: 300;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            margin-top: 4px;
+            display: inline-block;
+            color: #f0f9ff;
+            max-width: 90%;
+        }
+
+        .tanggal-indo {
+            background: rgba(0, 30, 60, 0.5);
+            border-radius: 40px;
+            padding: 16px 14px;
+            margin: 20px 0 18px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hari {
+            font-size: 1.25rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #fffbeb;
+        }
+
+        .tanggal {
+            font-size: 1rem;
+            font-weight: 400;
+            margin-top: 6px;
+            color: #d9efff;
+        }
+
+        .jam-digital {
+            font-size: 1.9rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            background: #0a1f2e;
+            padding: 5px 16px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 8px;
+            letter-spacing: 3px;
+            border: 1px solid #3c8dbc;
+            color: #abe2ff;
+            box-shadow: 0 0 12px #0066aa;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 24px 0 14px 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 6px solid white;
+            padding-left: 14px;
+            color: white;
+            text-shadow: 0 2px 3px black;
+        }
+
+        .wa-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .wa-button {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            border-radius: 60px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: all 0.25s;
+            box-shadow: 0 8px 20px -6px #001e3b;
+        }
+
+        .wa-button i {
+            font-size: 1.9rem;
+            color: #25D366;
+            filter: drop-shadow(0 0 8px #25D36688);
+        }
+
+        .wa-button span {
+            flex: 1;
+            font-size: 1rem;
+            line-height: 1.3;
+        }
+
+        .wa-button .arrow {
+            font-size: 1.3rem;
+            opacity: 0.7;
+            transition: 0.2s;
+        }
+
+        .wa-button:hover {
+            background: rgba(37, 211, 102, 0.25);
+            border-color: #25D366;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 25px -10px #001a33;
+        }
+
+        .wa-button:hover .arrow {
+            transform: translateX(5px);
+            opacity: 1;
+            color: #25D366;
+        }
+
+        .nomor-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 8px;
+            justify-content: center;
+        }
+
+        .nomor-card {
+            background: rgba(0, 40, 70, 0.6);
+            backdrop-filter: blur(6px);
+            border: 1px solid #5fa6cf;
+            border-radius: 40px;
+            padding: 14px 18px;
+            flex: 1 1 170px;
+            min-width: 150px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+            text-decoration: none;
+            color: white;
+            box-shadow: 0 8px 18px -6px #001d35;
+        }
+
+        .nomor-card i {
+            font-size: 1.7rem;
+            color: #25D366;
+            filter: drop-shadow(0 0 5px #25D366aa);
+        }
+
+        .nomor-info {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .nomor-label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            font-weight: 300;
+            white-space: nowrap;
+        }
+
+        .nomor-value {
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            word-break: break-all;
+        }
+
+        .nomor-card:hover {
+            background: #0f4b75;
+            border-color: white;
+            transform: scale(1.02);
+        }
+
+        footer {
+            margin-top: 28px;
+            font-size: 0.75rem;
+            text-align: center;
+            opacity: 0.7;
+            border-top: 1px dashed rgba(255,255,255,0.3);
+            padding-top: 18px;
+        }
+
+        /* === RESPONSIVE UNTUK HP SANGAT KECIL (≤ 360px) === */
+        @media (max-width: 380px) {
+            .glass-card {
+                padding: 20px 14px;
+                border-radius: 32px;
+            }
+            .foto-profile {
+                width: 110px;
+                height: 110px;
+            }
+            .jam-digital {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+                padding: 4px 10px;
+            }
+            .hari {
+                font-size: 1.1rem;
+            }
+            .tanggal {
+                font-size: 0.9rem;
+            }
+            .section-title {
+                font-size: 1.1rem;
+                margin-left: 4px;
+            }
+            .wa-button {
+                padding: 12px 14px;
+                gap: 12px;
+            }
+            .wa-button i {
+                font-size: 1.7rem;
+            }
+            .wa-button span {
+                font-size: 0.9rem;
+            }
+            .nomor-card {
+                padding: 12px 12px;
+                min-width: 140px;
+            }
+            .nomor-value {
+                font-size: 0.9rem;
+            }
+            .nomor-label {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* HP sangat kecil (320px) */
+        @media (max-width: 340px) {
+            .glass-card {
+                padding: 16px 10px;
+            }
+            .deskripsi {
+                font-size: 0.85rem;
+                padding: 6px 14px;
+            }
+            .jam-digital {
+                font-size: 1.3rem;
+            }
+            .wa-button {
+                padding: 10px 12px;
+            }
+            .nomor-card {
+                flex: 1 1 100%;
+                max-width: 100%;
+            }
+            .nomor-value {
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Landscape mode khusus */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+            }
+            .glass-card {
+                max-width: 450px;
+                padding: 18px;
+            }
+            .foto-profile {
+                width: 90px;
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Canvas untuk efek bintik berantai (partikel bergerak) -->
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="glass-card">
+        <!-- FOTO & NAMA -->
+        <div class="profile-header">
+            <!-- Gambar foto.jpg (pastikan file tersedia di folder yang sama) -->
+            <img src="foto.jpg" alt="Profil Akel" class="foto-profile" onerror="this.onerror=null; this.src='https://via.placeholder.com/300/1e6a9f/ffffff?text=AKEL'">
+            
+            <!-- Nama dengan verified badge -->
+            <div class="nama-container">
+                <h1>ALL INFO AKEL</h1>
+                <i class="fas fa-check-circle verified-badge" aria-label="Terverifikasi"></i>
+            </div>
+
+            <span class="deskripsi">✨ Informasi & Layanan Terpercaya ✨</span>
+        </div>
+
+        <!-- INFO HARI & JAM INDONESIA (WIB) -->
+        <div class="tanggal-indo" id="dateTimeBox">
+            <!-- akan diisi javascript -->
+            <div class="hari">--</div>
+            <div class="tanggal">--, -- --- ----</div>
+            <div class="jam-digital" id="liveClock">--:--:--</div>
+        </div>
+
+        <!-- LINK WHATSAPP (CHANEL PRIBADI & CHANEL INFO/TESTI) -->
+        <div class="section-title">
+            <i class="fab fa-whatsapp"></i>  Channel WhatsApp
+        </div>
+        <div class="wa-links">
+            <!-- Channel WA Pribadi (link channel) -->
+            <a href="https://whatsapp.com/channel/0029Vb7iZ3J0rGiEpT4SZT3M" target="_blank" class="wa-button">
+                <i class="fab fa-whatsapp"></i>
+                <span>Channel WA Pribadi<br><small style="opacity:0.8;">(pribadi)</small></span>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+            <!-- Channel WA Info & Testimoni -->
+            <a href="https://whatsapp.com/channel/0029VbBuQlII1rcdmclK413g" target="_blank" class="wa-button">
+                <i class="fab fa-whatsapp"></i>
+                <span>Channel Info & Testi<br><small style="opacity:0.8;">(informasi & testimoni)</small></span>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+        </div>
+
+        <!-- KONTAK WHATSAPP (NOMOR 1 & 2) - LANGSUNG CHAT -->
+        <div class="section-title">
+            <i class="fab fa-whatsapp"></i>  Kontak WhatsApp
+        </div>
+        <div class="nomor-container">
+            <!-- Nomor 1 WhatsApp -->
+            <a href="https://wa.me/6288804001915" target="_blank" class="nomor-card">
+                <i class="fab fa-whatsapp"></i>
+                <div class="nomor-info">
+                    <span class="nomor-label">WhatsApp 1 · Pribadi</span>
+                    <span class="nomor-value">0888-0400-1915</span>
+                </div>
+            </a>
+            <!-- Nomor 2 WhatsApp -->
+            <a href="https://wa.me/6288804295157" target="_blank" class="nomor-card">
+                <i class="fab fa-whatsapp"></i>
+                <div class="nomor-info">
+                    <span class="nomor-label">WhatsApp 2 · Info/Testi</span>
+                    <span class="nomor-value">0888-0429-5157</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- footer sederhana -->
+        <footer>
+            <i class="far fa-copyright"></i> All info Akel ·  update terus<br>
+            <span style="display: flex; justify-content: center; gap: 8px; margin-top: 10px;">
+                <i class="fas fa-map-pin"></i> Indonesia
+            </span>
+        </footer>
+    </div>
+
+    <script>
+        // ================== JAM & TANGGAL INDONESIA (WIB) ==================
+        function updateDateTime() {
+            const now = new Date();
+            // Opsi untuk tanggal dan hari dalam Bahasa Indonesia
+            const optionsDate = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                timeZone: 'Asia/Jakarta' 
+            };
+            const dateStr = now.toLocaleDateString('id-ID', optionsDate);
+            
+            // Format jam 2 digit (WIB)
+            const jam = now.getHours().toString().padStart(2, '0');
+            const menit = now.getMinutes().toString().padStart(2, '0');
+            const detik = now.getSeconds().toString().padStart(2, '0');
+            const timeStr = `${jam}:${menit}:${detik} WIB`;
+
+            // Memisahkan hari dari tanggal (karena toLocaleDateString mengembalikan "Senin, 18 Februari 2025")
+            let dayPart = '';
+            let restDate = dateStr;
+            if (dateStr.includes(',')) {
+                [dayPart, restDate] = dateStr.split(',');
+            } else {
+                // fallback jika tidak ada koma
+                dayPart = now.toLocaleDateString('id-ID', { weekday: 'long', timeZone: 'Asia/Jakarta' });
+                restDate = now.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Jakarta' });
+            }
+
+            document.querySelector('.hari').innerText = dayPart.trim();
+            document.querySelector('.tanggal').innerText = restDate.trim();
+            document.getElementById('liveClock').innerText = timeStr;
+        }
+
+        // update tiap detik
+        setInterval(updateDateTime, 1000);
+        window.onload = updateDateTime;
+
+        // ================== EFEK BINTIK BINTIK BERGERAK (PARTIKEL) ==================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function initParticles() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+
+            const numberOfParticles = 80;
+            particles = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 2.5 + 1,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    speedY: (Math.random() - 0.5) * 0.2,
+                    opacity: Math.random() * 0.5 + 0.3,
+                });
+            }
+        }
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = 'white';
+
+            for (let p of particles) {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                ctx.fill();
+
+                // Gerakan
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                // Wrap around (keluar layar masuk lagi dari sisi sebaliknya)
+                if (p.x < 0) p.x = width;
+                if (p.x > width) p.x = 0;
+                if (p.y < 0) p.y = height;
+                if (p.y > height) p.y = 0;
+            }
+
+            requestAnimationFrame(drawParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            initParticles();
+        });
+
+        initParticles();
+        drawParticles();
+    </script>
+
+    <!-- Catatan: Ganti foto.jpg dengan file asli. 
+         Link WA dan nomor di atas hanya contoh, sesuaikan dengan data sesungguhnya. -->
+</body>
+</html>
